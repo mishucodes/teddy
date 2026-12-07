@@ -1,10 +1,9 @@
 import { useMemo } from 'react'
-import { parse } from 'sugar-high/core'
-import { tokenize } from 'sugar-high/lang/javascript'
-import type { ParseOptions } from 'sugar-high/core'
+import { createHighlighter } from '@tanstack/highlight/core'
+import { js } from '@tanstack/highlight/languages/js'
+import { createHighlightedCodeBlockProps } from '@tanstack/highlight/react'
 
-// sugar-high's types for the JS preset don't match ParseOptions; wrapping tokenize bridges them without a cast.
-const javascript: ParseOptions = { tokenize: (source) => tokenize(source, undefined) }
+const highlighter = createHighlighter({ languages: [js] })
 
 type HighlightedJavaScriptProps = {
   code: string
@@ -12,18 +11,8 @@ type HighlightedJavaScriptProps = {
 
 export function HighlightedJavaScript({ code }: HighlightedJavaScriptProps)
 {
-  const { lines } = useMemo(() => parse(code, javascript), [code])
+  const { htmlMarkup } = useMemo(() => createHighlightedCodeBlockProps({ highlighter, code, lang: 'js' }), [code])
 
-  return (
-    <pre>
-      <code>
-        {lines.map(({ index, tokens }) => (
-          <span key={index}>
-            {tokens.map(({ type, value }, tokenIndex) => <span key={tokenIndex} style={{ color: `var(--sh-${type})` }}>{value}</span>)}
-            {'\n'}
-          </span>
-        ))}
-      </code>
-    </pre>
-  )
+  // Safe to inject: the highlighter escapes the code, so htmlMarkup holds only its own <pre><code> tree.
+  return <div dangerouslySetInnerHTML={{ __html: htmlMarkup }} />
 }

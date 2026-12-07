@@ -43,15 +43,17 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 
-  --sh-keyword: #cf222e;
-  --sh-string: #0a3069;
-  --sh-class: #0550ae;
-  --sh-property: #8250df;
-  --sh-entity: #6639ba;
-  --sh-identifier: #1f2328;
-  --sh-sign: #57606a;
-  --sh-comment: #6e7781;
-  --sh-jsxliterals: #116329;
+  --th-keyword: #cf222e;
+  --th-string: #0a7f64;
+  --th-number: #0550ae;
+  --th-literal: #0550ae;
+  --th-operator: #8250df;
+  --th-property: #0550ae;
+  --th-function: #8250df;
+  --th-comment: #6e7781;
+  --th-type: #953800;
+  --th-attr: #0550ae;
+  --th-tag: #116329;
 }
 
 .dark {
@@ -88,16 +90,30 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 
-  --sh-keyword: #ff7b72;
-  --sh-string: #a5d6ff;
-  --sh-class: #79c0ff;
-  --sh-property: #d2a8ff;
-  --sh-entity: #d2a8ff;
-  --sh-identifier: #e6edf3;
-  --sh-sign: #9198a1;
-  --sh-comment: #9198a1;
-  --sh-jsxliterals: #7ee787;
+  --th-keyword: #ff7b72;
+  --th-string: #a5d6ff;
+  --th-number: #79c0ff;
+  --th-literal: #79c0ff;
+  --th-operator: #d2a8ff;
+  --th-property: #79c0ff;
+  --th-function: #d2a8ff;
+  --th-comment: #8b949e;
+  --th-type: #ffa657;
+  --th-attr: #79c0ff;
+  --th-tag: #7ee787;
 }
+
+.th-keyword { color: var(--th-keyword); }
+.th-string { color: var(--th-string); }
+.th-number { color: var(--th-number); }
+.th-literal { color: var(--th-literal); }
+.th-operator { color: var(--th-operator); }
+.th-property { color: var(--th-property); }
+.th-function { color: var(--th-function); }
+.th-comment { color: var(--th-comment); }
+.th-type { color: var(--th-type); }
+.th-attr { color: var(--th-attr); }
+.th-tag { color: var(--th-tag); }
 
 @theme inline {
   --font-sans: 'Nunito Sans Variable', sans-serif;
