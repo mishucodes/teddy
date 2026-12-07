@@ -120,7 +120,7 @@ Built with TanStack Start, React, TypeScript, Tailwind and shadcn/ui.
  
 Made by Manish Goyal. More of my work at [manishgoyal.dev](https://manishgoyal.dev).
 [GitHub](https://github.com/mishucodes) · [LinkedIn](https://www.linkedin.com/in/manishgoyal-dev/) ·
-[X](https://x.com/mishucodes)
+[X](https://x.com/mishucodes) · [Blog](https://manishgoyal.dev/blogs) · [Email](mailto:manishgoyal5683@gmail.com)
  
 ## References
  
