@@ -1,5 +1,5 @@
-export const guideExample = `suppose votingAge -> 18, suppose age -> 10;
-suppose name -> "john";
+export const guideExample = `suppose votingAge -> 18;
+suppose name -> "john", suppose age -> 10;
 
 if(age < 15)
     print(name, "cannot vote");
