@@ -19,7 +19,7 @@ export function AboutSection()
         beneath it.
       </p>
       <p>
-        I wrote the language in 2024 while learning JavaScript (<a href={ORIGINAL_REPO_URL}>see the original</a>). This
+        I wrote the language in 2025 while learning JavaScript (<a href={ORIGINAL_REPO_URL}>see the original</a>). This
         version keeps that code as it was, adds TypeScript types around it, and gives it a playground.
       </p>
     </DocsSection>
