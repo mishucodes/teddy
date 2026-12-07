@@ -1,14 +1,14 @@
-export const sampleSource = `suppose votingAge -> 18, suppose johnsAge -> 10;
-suppose johnName -> "john";
+export const sampleSource = `suppose votingAge -> 18;
+suppose name -> "john", suppose age -> 10;
 
-if(johnsAge < 15)
-    print(johnName, "cannot vote");
-elseIf(johnsAge < votingAge)
-    print(johnName, "should vote soon");
+if(age < 15)
+    print(name, "cannot vote");
+elseIf(age < votingAge)
+    print(name, "should vote soon");
 else
-    print(johnName, "can vote");
+    print(name, "can vote");
 
-suppose templateLiteral -> 'hello \${johnName}';
+suppose templateLiteral -> 'hello \${name}';
 print(templateLiteral);
 
 suppose myObject -> {name: "john", age: 21};
