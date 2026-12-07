@@ -42,6 +42,7 @@ produces JavaScript:
 - **Calling tokens "atoms" is not poor poetry.** An [atom][atom] literally means "something that cannot
   be broken up any further". In the same way, a token is the smallest piece of information a language
   considers legal.
+ 
 ## A guide to Teddy
  
 ```teddy
@@ -101,6 +102,7 @@ print(add(2, 3));
 - **Blocks** `{ … }` can be nested.
 - **Bad code** usually isn't reported as a syntax error. It is mostly ignored, sometimes throws, and
   sometimes runs forever. The playground stops anything that runs longer than 2 seconds.
+ 
 ## Running it
  
 ```bash
@@ -125,6 +127,7 @@ Made by Manish Goyal. More of my work at [manishgoyal.dev](https://manishgoyal.d
 - Marijn Haverbeke, *Eloquent JavaScript* (3rd edition), Chapter 12: "Project: A Programming Language"
 - [Video reference][video]
 - [The original 2025 version][original]
+ 
 [original]: https://github.com/mishucodes/eloquent-js/tree/main/Chapter%2012%20-%20Project%20(A%20Programming%20Language)
 [atom]: https://en.wiktionary.org/wiki/atom
 [video]: https://youtu.be/rTuTLc_u6qw?si=IhZS80v_gbLANMXl
