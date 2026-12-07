@@ -3,9 +3,9 @@ suppose name -> "john";
 
 if(age < 15)
     print(name, "cannot vote");
-elseIf(age < votingAge)
+otherwiseIf(age < votingAge)
     print(name, "should vote soon");
-else
+otherwise
     print(name, "can vote");
 
 suppose greeting -> 'hello \${name}';
@@ -29,7 +29,7 @@ export const keywords = [
   { keyword: 'suppose', meaning: 'Declares a non-const, loosely typed binding.', example: 'suppose x -> 1;' },
   { keyword: 'function', meaning: 'Declares a function.', example: 'function(x, y) { return x + y; };' },
   { keyword: 'return', meaning: 'Returns a value from a function.', example: 'return x;' },
-  { keyword: 'if, elseIf, else', meaning: 'Like if, else if and else in JS.', example: 'elseIf(age < 18)' },
+  { keyword: 'if, otherwiseIf, otherwise', meaning: 'Like if, else if and else in JS.', example: 'otherwiseIf(age < 18)' },
 ]
 
 export const operators = [

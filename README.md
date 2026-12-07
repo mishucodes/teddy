@@ -50,9 +50,9 @@ suppose name -> "john";
  
 if(age < 15)
     print(name, "cannot vote");
-elseIf(age < votingAge)
+otherwiseIf(age < votingAge)
     print(name, "should vote soon");
-else
+otherwise
     print(name, "can vote");
  
 suppose greeting -> 'hello ${name}';
@@ -82,7 +82,7 @@ print(add(2, 3));
 | `suppose` | Declares a (non-`const`, loosely typed) binding: `suppose x -> 1;` |
 | `function` | Declares a function: `function(x, y) { return x + y; };` |
 | `return` | Returns a value from a function. |
-| `if`, `elseIf`, `else` | Like `if`, `else if` and `else` in JS. |
+| `if`, `otherwiseIf`, `otherwise` | Like `if`, `else if` and `else` in JS. |
  
 ### Operators
  

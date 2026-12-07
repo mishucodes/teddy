@@ -79,8 +79,8 @@ export function tokeniseThisCode(codeStr: string): Tokens
                         tokens.push({type: "returnStatement", value: word});
                         break;
                     case "if":
-                    case "elseIf":
-                    case "else":
+                    case "otherwiseIf":
+                    case "otherwise":
                         tokens.push({type: "conditionalDeclaration", value: word});
                         break;
                     default:

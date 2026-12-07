@@ -11,8 +11,8 @@ type BindingDeclarationNode =
     definition?: string
 };
 type ConditionTestNode =
-    | {type: "conditionTest", name: "if" | "elseIf", value: string}
-    | {type: "conditionTest", name: "else"};
+    | {type: "conditionTest", name: "if" | "otherwiseIf", value: string}
+    | {type: "conditionTest", name: "otherwise"};
 type FunctionInvocationNode = {type: "functionInvocation", name: string, arguments: Token[]};
 type BlockNode = {type: "block", code: string};
 export type StatementNode = BindingDeclarationNode | ConditionTestNode | FunctionInvocationNode | BlockNode;
@@ -141,20 +141,20 @@ export function parseTheseTokens(tokensArray: Tokens): AST
                     declaration.value = expression.trim();
                     AST.body.push(declaration);
                 }
-            //bbb) elseIf:
-                if(token.type === "conditionalDeclaration" && token.value === "elseIf")
+            //bbb) otherwiseIf:
+                if(token.type === "conditionalDeclaration" && token.value === "otherwiseIf")
                 {
                     if(tokensArray.at(0)?.type !== "beginLogicalTest")
-                        throw new SyntaxError("missing ( after 'elseIf'");
+                        throw new SyntaxError("missing ( after 'otherwiseIf'");
                     //else:
                     tokensArray.shift(); //skipping the ( character token...
                     if(tokensArray.at(0)?.type === "endLogicalTest")
-                        throw new SyntaxError("An elseIf statement must have an expression to determine the course of further execution");
+                        throw new SyntaxError("An otherwiseIf statement must have an expression to determine the course of further execution");
                     //else:
                     let declaration: ConditionTestNode =
                     {
                         type: "conditionTest",
-                        name: "elseIf",
+                        name: "otherwiseIf",
                         value: ""
                     };
                     let expression = "";
@@ -164,16 +164,16 @@ export function parseTheseTokens(tokensArray: Tokens): AST
                     declaration.value = expression.trim();
                     AST.body.push(declaration);
                 }
-            //bbc) else:
-                if(token.type === "conditionalDeclaration" && token.value === "else")
+            //bbc) otherwise:
+                if(token.type === "conditionalDeclaration" && token.value === "otherwise")
                 {
                     if(tokensArray.at(0)?.type === "beginLogicalTest")
-                        throw new SyntaxError("An else statement does not expect any test expression");
+                        throw new SyntaxError("An otherwise statement does not expect any test expression");
                     //else:
                     let declaration: ConditionTestNode =
                     {
                         type: "conditionTest",
-                        name: "else",
+                        name: "otherwise",
                     };
                     AST.body.push(declaration);
                 }

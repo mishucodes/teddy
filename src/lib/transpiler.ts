@@ -14,9 +14,9 @@ export function convertToJS(AST: ASTNode): string
             //else:
             return `let ${AST.name} = ${AST.value};`;
         case "conditionTest":
-            if(AST.name === "else")
+            if(AST.name === "otherwise")
                 return 'else';
-            else if(AST.name === "elseIf")
+            else if(AST.name === "otherwiseIf")
                 return `else if(${AST.value})`;
             else
                 return `${AST.name}(${AST.value})`;

@@ -3,9 +3,9 @@ suppose name -> "john", suppose age -> 10;
 
 if(age < 15)
     print(name, "cannot vote");
-elseIf(age < votingAge)
+otherwiseIf(age < votingAge)
     print(name, "should vote soon");
-else
+otherwise
     print(name, "can vote");
 
 suppose templateLiteral -> 'hello \${name}';
